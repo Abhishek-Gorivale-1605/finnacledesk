@@ -2,15 +2,28 @@
 
 import csv
 import logging
+import mimetypes
 import os
 from pathlib import Path
 from typing import Optional
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 import handler
+
+
+# Custom StaticFiles class to fix MIME types on Windows
+class FixedStaticFiles(StaticFiles):
+    async def get_response(self, path: str, scope):
+        response = await super().get_response(path, scope)
+        if path.endswith('.js'):
+            response.headers['content-type'] = 'application/javascript'
+        elif path.endswith('.css'):
+            response.headers['content-type'] = 'text/css'
+        return response
+
 
 # Load environment variables
 load_dotenv()
@@ -133,8 +146,8 @@ async def chat(request: ChatRequest):
 
 # --- STATIC FILE SERVING (DEFINE AFTER API ROUTES) ---
 
-# Mount assets folder
-app.mount("/assets", StaticFiles(directory="ui/assets"), name="assets")
+# Mount assets folder with custom StaticFiles to fix MIME types
+app.mount("/assets", FixedStaticFiles(directory="ui/assets"), name="assets")
 
 
 # Serve root index.html

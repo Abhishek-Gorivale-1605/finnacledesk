@@ -99,7 +99,7 @@ def handle(message: dict, asker: dict) -> dict:
         # Gemini call failed after retries
         logger.error(f"Gemini API error: {e}")
         return {
-            "reply": "I apologize, but I'm having trouble connecting right now. Please try again in a moment abhishek.",
+            "reply": "I apologize, but I'm having trouble connecting right now. Please try again in a moment.",
             "steps": [
                 {
                     "kind": "ai",
@@ -113,7 +113,7 @@ def handle(message: dict, asker: dict) -> dict:
         # Unexpected error
         logger.error(f"Unexpected error in handler: {e}", exc_info=True)
         return {
-            "reply": "I encountered an unexpected issue. Please try again.",
+            "reply": "I encountered an unexpected issue. Please try again Abhishek.",
             "steps": [
                 {
                     "kind": "check",
