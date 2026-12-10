@@ -35,11 +35,11 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
-1.
-2.
+1.The chat page sends messages to the FastAPI server, which calls handle() in handler.py. Handler calls call_gemini() to get AI responses and formats them with token counts for the UI. This separation keeps the UI, business logic, and AI calls independent.
+2.The system searches the handbook for relevant passages and quotes rule IDs (like FIN-001) in the answer. It checks that quoted rule IDs actually exist in the search results to prevent made-up citations. The best matching passage and its similarity score show how confident the answer is.
 3.
-4.
-5.
-6.
-7.
+4.The system automatically retries 3 times with increasing waits (1s, 2s, 4s). If all attempts fail, users see a friendly message instead of an error. This is handled by tenacity's retry decorator in gemini_client.py.
+5.Only the user's message text, system instruction, and relevant handbook passages go to Gemini. The API key stays in .env and is never logged or committed to git. Employee ID comes from the UI dropdown, not from the message text.
+6. Exponential backoff for retries - waits double (1s, 2s, 4s) to give busy services recovery time. Module 2: Vector similarity search finds relevant handbook passages by meaning, not exact words. A set checks if quoted rule IDs exist in search results (fast lookup).
+7.Answers now cost more because of handbook search plus AI call. A typical query uses around 600-800 total tokens and takes 2-3 seconds. LangSmith tracks exact token counts and shows the cost breakdown per call.
 8.
