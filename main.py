@@ -2,6 +2,7 @@
 
 import csv
 import logging
+import mimetypes
 import os
 from pathlib import Path
 from typing import Optional
@@ -14,6 +15,12 @@ import handler
 
 # Load environment variables
 load_dotenv()
+
+# Fix MIME types for JavaScript files (Windows doesn't have them by default)
+mimetypes.init()
+mimetypes.add_type("application/javascript", ".js")
+mimetypes.add_type("text/css", ".css")
+mimetypes.add_type("application/json", ".json")
 
 # Configure logging
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
@@ -133,8 +140,29 @@ async def chat(request: ChatRequest):
 
 # --- STATIC FILE SERVING (DEFINE AFTER API ROUTES) ---
 
-# Mount assets folder
-app.mount("/assets", StaticFiles(directory="ui/assets"), name="assets")
+# Serve individual asset files with correct MIME types
+@app.get("/assets/{filename:path}")
+async def serve_asset(filename: str):
+    """Serve static assets with correct MIME types."""
+    asset_path = Path("ui/assets") / filename
+    if not asset_path.exists() or not asset_path.is_file():
+        raise HTTPException(status_code=404, detail="Asset not found")
+    
+    # Determine correct MIME type
+    if filename.endswith('.js'):
+        media_type = "application/javascript"
+    elif filename.endswith('.css'):
+        media_type = "text/css"
+    elif filename.endswith('.woff'):
+        media_type = "font/woff"
+    elif filename.endswith('.woff2'):
+        media_type = "font/woff2"
+    elif filename.endswith('.json'):
+        media_type = "application/json"
+    else:
+        media_type = None  # Let FileResponse guess
+    
+    return FileResponse(asset_path, media_type=media_type)
 
 
 # Serve root index.html
@@ -144,7 +172,14 @@ async def root():
     index_path = Path("ui/index.html")
     if not index_path.exists():
         raise HTTPException(status_code=404, detail="Chat interface not found")
-    return FileResponse(index_path)
+    return FileResponse(
+        index_path,
+        headers={
+            "Cache-Control": "no-cache, no-store, must-revalidate",
+            "Pragma": "no-cache",
+            "Expires": "0"
+        }
+    )
 
 
 # Entry point
