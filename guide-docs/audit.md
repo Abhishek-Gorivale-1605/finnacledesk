@@ -141,3 +141,10 @@ Follow the classroom G.U.I.D.E. workflow in `.kiro/steering/`. Before you write 
 **Student said:** "Please make sure guide-docs/guide-state.md and audit.md are up to date. Then run git add -A and check the staged files for keys with this one command, which prints file names only: git grep --cached -lE "AIza[0-9A-Za-z_-]{30}|lsv2_[a-z]{2}_". Never open or search .env. If the command lists no files, show me the staged files, then commit with the message "Module 4: deciding a claim in code"."
 **Done:** Implemented decide_claim() with pure function design: set-based duplicate detection with vendor normalization, date comparison as date objects, all three rules checked with priority (FIN-008 > FIN-003 > manager_review > AUTO-001), transparent checks with rupee formatting. All tests pass: 11 passed in 0.08s for Module 4, 43 passed total. check.py: 8/8 passed. End-to-end: RC-14 approved automatically (AUTO-001).
 **Decision:** Code and test run complete. Moving to Finish.
+
+---
+
+## Finish (Deploy), 2026-12-10T17:32:48Z
+**Student said:** "Please make sure guide-docs/guide-state.md and audit.md are up to date. Then run git add -A and check the staged files for keys with this one command, which prints file names only: git grep --cached -lE "AIza[0-9A-Za-z_-]{30}|lsv2_[a-z]{2}_". Never open or search .env. If the command lists no files, show me the staged files, then commit with the message "Module 4: deciding a claim in code"."
+**Done:** Updated guide-state.md to Finish stage and audit.md with final entry. Staged all files. Key check printed nothing (exit code 1, no matches). Staged files: claim_rules.py, audit.md, code-generation-plan.md, execution-plan.md, requirement-verification-questions.md, requirements.md, guide-state.md. Committed with message "Module 4: deciding a claim in code" (commit d6b7c73, 7 files changed, 545 insertions, 1 deletion).
+**Decision:** Module 4 complete.
